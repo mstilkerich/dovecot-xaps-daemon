@@ -46,6 +46,9 @@ var configName = flag.String("configName", "", `Set a different configName (with
 var generatePassword = flag.Bool("pass", false, `Generate a password hash to be used in the xapsd.yaml`)
 
 func main() {
+	if os.Getenv("LOG_FORMAT") == "json" {
+		log.SetFormatter(&log.JSONFormatter{})
+	}
 	flag.Parse()
 	if *generatePassword {
 		hashPassword()
